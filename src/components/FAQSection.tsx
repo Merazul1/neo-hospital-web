@@ -64,24 +64,30 @@ export const FAQSection: React.FC = () => {
                 key={index}
                 className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition hover:border-teal-300"
               >
-                <button
-                  onClick={() => toggleAccordion(index)}
-                  className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-teal-700 transition"
-                  aria-expanded={isOpen}
-                >
-                  <span className="text-sm sm:text-base leading-snug">
-                    {faq.question}
-                  </span>
-                  <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 text-slate-600">
-                    {isOpen ? <ChevronUp className="w-4 h-4 text-teal-600" /> : <ChevronDown className="w-4 h-4" />}
-                  </div>
-                </button>
+                <h2 className="m-0">
+                  <button
+                    onClick={() => toggleAccordion(index)}
+                    className="w-full text-left p-5 sm:p-6 flex items-center justify-between gap-4 font-bold text-slate-900 hover:text-teal-700 transition"
+                    aria-expanded={isOpen}
+                  >
+                    <span className="text-sm sm:text-base leading-snug">
+                      {faq.question}
+                    </span>
+                    <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center shrink-0 text-slate-600">
+                      {isOpen ? <ChevronUp className="w-4 h-4 text-teal-600" /> : <ChevronDown className="w-4 h-4" />}
+                    </div>
+                  </button>
+                </h2>
 
-                {isOpen && (
-                  <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 animate-in fade-in-50 duration-200">
-                    <p>{faq.answer}</p>
-                  </div>
-                )}
+                <div
+                  className={
+                    isOpen
+                      ? 'px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3 animate-in fade-in-50 duration-200'
+                      : 'hidden px-5 pb-5 sm:px-6 sm:pb-6 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3'
+                  }
+                >
+                  <p>{faq.answer}</p>
+                </div>
               </div>
             );
           })}
